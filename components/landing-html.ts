@@ -40,7 +40,7 @@ export const landingHtml = `
 
     <div class="hero">
       <div class="hero-grid">
-        <div>
+        <div class="hero-copy">
           <div class="eyebrow">30 days · Real accountability</div>
           <h1 class="display h1">Finish what you<br><em>already<br>started.</em></h1>
           <p class="sub">You already paid for the course. Pay <b>$79</b> to actually finish it — and get <b class="gold">$40 back</b> when you do.</p>
@@ -62,7 +62,9 @@ export const landingHtml = `
 </div>
         </div>
 
+        <div class="stage-fit">
         <div class="stage">
+        <div class="stage-art">
           <svg id="journey" width="600" height="580" viewBox="0 0 600 580" style="position:absolute;left:0;top:0;overflow:visible">
             <defs>
               <radialGradient id="sun" cx="50%" cy="50%" r="50%">
@@ -137,6 +139,8 @@ export const landingHtml = `
 </div>
             </div>
           </div>
+        </div>
+        </div>
         </div>
       </div>
     </div>
@@ -707,7 +711,7 @@ export const landingHtml = `
 </div>
       <div style="position:absolute;right:120px;top:0;bottom:0;width:10px;background:repeating-linear-gradient(180deg,#FFC53D 0 18px,transparent 18px 30px);opacity:.9">
 </div>
-      <div style="position:absolute;left:772px;top:50%;transform:translateY(-50%);width:302px;display:grid;gap:14px">
+      <div class="final-art" style="position:absolute;left:772px;top:50%;transform:translateY(-50%);width:302px;display:grid;gap:14px">
         <div style="height:22px;border-radius:11px;background:#fff;width:100%">
 </div>
         <div style="height:22px;border-radius:11px;background:rgba(255,255,255,.6);width:62%">

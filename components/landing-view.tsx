@@ -65,8 +65,10 @@ export function LandingEffects() {
         halo.setAttribute("fill", "rgba(109,74,255,.14)");
         dots.appendChild(halo);
         if (here) {
-          here.style.left = `${point.x - 268}px`;
-          here.style.top = `${point.y - 118}px`;
+          const width = 250;
+          const left = Math.min(Math.max(8, point.x - 220), 600 - width - 8);
+          here.style.left = `${left}px`;
+          here.style.top = `${Math.max(8, point.y - 118)}px`;
         }
       } else if (day < 30) {
         circle.setAttribute("r", "4");

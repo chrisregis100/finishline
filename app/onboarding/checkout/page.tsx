@@ -67,6 +67,9 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
                 <p className="muted" style={{ fontSize: 13, marginTop: 8 }}>No card is charged. This environment has no Stripe secret, so payment is simulated and marked as a test payment.</p>
               </form>
             ) : null}
+            {!stripe && !devCheckoutEnabled() ? (
+              <p className="banner" role="status">Checkout opens soon. Card payment isn’t connected in this environment yet, and nothing is charged.</p>
+            ) : null}
           </div>
         </article>
       </div>

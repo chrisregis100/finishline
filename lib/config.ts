@@ -7,6 +7,7 @@ export function stripeConfigured() {
 }
 
 export function devCheckoutEnabled() {
+  if (process.env.NODE_ENV === "production") return false;
   if (process.env.STRIPE_DEV_FALLBACK === "1") return true;
   return !process.env.STRIPE_SECRET_KEY;
 }
