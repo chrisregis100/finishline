@@ -15,7 +15,7 @@ width:min(1200px,calc(100% - 40px));margin:0 auto;position:relative}
 .fl-land .display{
 font-family:var(--font-bricolage),'Bricolage Grotesque',sans-serif;letter-spacing:-0.03em}
 .fl-land .mono{
-font-family:var(--font-jetbrains),'JetBrains Mono',monospace}
+font-family:var(--font-jetbrains),'JetBrains Mono',monospace;letter-spacing:0;text-transform:none}
 .fl-land .muted{
 color:var(--muted)}
 .fl-land .gold{
@@ -67,7 +67,7 @@ position:absolute;inset:0;background-image:linear-gradient(rgba(91,61,245,.07) 1
 .fl-land .hero-grid{
 display:grid;grid-template-columns:560px 1fr;gap:40px;align-items:center}
 .fl-land .h1{
-font-size:84px;line-height:.98;font-weight:800;margin-top:22px}
+font-size:80px;line-height:.96;font-weight:800;letter-spacing:-0.066em;margin-top:22px;max-width:560px}
 .fl-land .h1 em{
 font-style:normal;background:linear-gradient(90deg,#7C5CFF,#4A2FD6);-webkit-background-clip:text;color:transparent}
 .fl-land .sub{

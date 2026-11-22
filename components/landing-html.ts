@@ -29,7 +29,7 @@ export const landingHtml = `
       <div class="navlinks">
 <a href="#how">How it works</a>
 <a href="#deal">The $40 deal</a>
-<a href="/sign-up">Pricing</a>
+<a href="#pricing">Pricing</a>
 <a href="#faq">FAQ</a>
 </div>
       <div style="display:flex;gap:18px;align-items:center">
@@ -42,8 +42,7 @@ export const landingHtml = `
       <div class="hero-grid">
         <div>
           <div class="eyebrow">30 days · Real accountability</div>
-          <h1 class="display h1">Finish what you <em>already started.</em>
-</h1>
+          <h1 class="display h1">Finish what you<br><em>already<br>started.</em></h1>
           <p class="sub">You already paid for the course. Pay <b>$79</b> to actually finish it — and get <b class="gold">$40 back</b> when you do.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="/sign-up">Start my 30 days <span class="tag">$79</span>
@@ -736,7 +735,7 @@ export const landingHtml = `
 </svg>FinishLine</a>
         <div class="navlinks">
 <a href="#how">How it works</a>
-<a href="/sign-up">Pricing</a>
+<a href="#pricing">Pricing</a>
 <a href="#faq">FAQ</a>
 <a href="/terms">Terms</a>
 <a href="/privacy">Privacy</a>
