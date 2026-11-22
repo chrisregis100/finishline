@@ -2,6 +2,7 @@ import { JourneyPath } from "@/components/journey-path";
 import { ReviewForm } from "@/components/review-form";
 import { civilToday } from "@/lib/domain/dates";
 import { checkInsFor, currentGoal, planFor, reviewsFor } from "@/lib/data";
+import { monthEnd } from "@/lib/domain/snapshot";
 import { reviewWindow, shortDate, unitNoun } from "@/lib/present";
 import { requireUser } from "@/lib/session";
 import { notFound, redirect } from "next/navigation";
@@ -60,7 +61,7 @@ export default async function WeekPage({
             <div className="mono dim">Day {marker.dayNumber} of 30</div>
             <div style={{ fontWeight: 700 }}>{doneDays} of {workDays} work days. {goal.unitsDone} of {goal.totalUnits} {unitNoun(goal.unitLabel, goal.totalUnits)}.</div>
           </div>
-          <div className="mono gold" style={{ position: "absolute", right: 26, top: 24 }}>{shortDate(goal.endDate)} · +$40</div>
+          <div className="mono gold" style={{ position: "absolute", right: 26, top: 24 }}>{shortDate(monthEnd(goal.startDate))} · +$40</div>
         </div>
         <div style={{ display: "grid", gap: 16 }}>
           <div className="card">

@@ -2,10 +2,11 @@ import { JourneyPath } from "@/components/journey-path";
 import Link from "next/link";
 import { SnapshotSaver } from "@/components/snapshot";
 import { devToolsEnabled, money, REFUND_CENTS } from "@/lib/config";
-import { checkInsFor, currentGoal, dashboardPace, planFor, reviewsFor } from "@/lib/data";
+import { currentGoal } from "@/lib/data";
 import { devCompleteAction, devShiftAction } from "@/lib/actions";
+import { loadMonth } from "@/lib/month";
+import { ensureDemo } from "@/lib/seed";
 import {
-  daysBetween,
   greeting,
   lessonRows,
   monthDay,
@@ -22,15 +23,16 @@ const DESKTOP_PATH = "M50 250 C 250 250 300 150 470 170 S 760 240 940 120";
 const MOBILE_PATH = "M18 140 C65 140 76 90 135 103 S215 154 300 94";
 
 export default async function TodayPage() {
+  await ensureDemo();
   const user = await requireUser();
   const goal = await currentGoal(user.id);
   if (!goal) {
     return (
       <main id="content" className="main">
         <p className="mono iris">No goal</p>
-        <h1 className="h1" style={{ marginTop: 8 }}>Nothing in progress.</h1>
-        <p className="muted" style={{ marginTop: 8 }}>Start a 30-day month for one course, book, or program you already own.</p>
-        <a className="btn btn-primary" href="/onboarding" style={{ marginTop: 24 }}>Start a month</a>
+        <h1 className="h1" style={{ marginTop: 8 }}>No goal right now.</h1>
+        <p className="muted" style={{ marginTop: 8 }}>Finish the last units, or start something new. $40 back when you finish.</p>
+        <a className="btn btn-primary" href="/onboarding" style={{ marginTop: 24 }}>Schedule a new goal <span className="tag">$79</span></a>
       </main>
     );
   }
@@ -49,30 +51,22 @@ export default async function TodayPage() {
     );
   }
 
-  const days = await planFor(goal.id);
-  const logs = await checkInsFor(goal.id);
-  const reviews = await reviewsFor(goal.id);
-  const pace = dashboardPace(goal, days);
-  const todayRow = days.find((day) => day.date === pace.today);
-  const logged = new Set(logs.map((log) => log.planDayId));
-  const checked = todayRow ? logged.has(todayRow.id) : false;
-  const dueReview = days.find(
-    (day) => day.isReview && day.date <= pace.today && !reviews.some((review) => review.weekNumber === day.reviewWeek),
-  );
-  const dayNumber = todayRow?.dayNumber ?? (pace.today > goal.endDate ? 30 : 1);
-  const rows = todayRow
-    ? lessonRows({ ...todayRow, unitLabel: goal.unitLabel, minutes: goal.minutesPerDay })
-    : [];
-  const workSoFar = days.filter((day) => !day.isRest && day.date <= pace.today);
-  const kept = workSoFar.filter((day) => logged.has(day.id) || (day.date === pace.today && !checked));
-  const missed = workSoFar.filter((day) => day.date < pace.today && !logged.has(day.id));
-  const recent = workSoFar.slice(-11);
-  const nextReview = days.find((day) => day.isReview && day.date >= pace.today);
-  const daysLeft = Math.max(0, daysBetween(pace.today, goal.endDate));
-  const ratio = goal.totalUnits === 0 ? 0 : Math.min(1, goal.unitsDone / goal.totalUnits);
-  const missDays = missed.map((day) => day.dayNumber);
-  const finished = goal.status === "finished";
-  const openCourse = goal.sourceUrl;
+  const view = await loadMonth(user.id);
+  if (!view) {
+    return (
+      <main id="content" className="main">
+        <h1 className="h1">No goal right now.</h1>
+        <a className="btn btn-primary" href="/goal/new" style={{ marginTop: 20 }}>Schedule a new goal <span className="tag">$79</span></a>
+      </main>
+    );
+  }
+  const { goal: month, todayRow, dayNumber, endDate, checkedToday: checked, consistency, recent, daysLeft, missedDayNumbers } = view;
+  const rows = todayRow ? lessonRows({ ...todayRow, unitLabel: month.unitLabel, minutes: month.minutesPerDay }) : [];
+  const ratio = month.totalUnits === 0 ? 0 : Math.min(1, month.unitsDone / month.totalUnits);
+  const finished = month.status === "finished";
+  const openCourse = month.sourceUrl;
+  const dueReview = view.dueReviewWeek;
+  const nextReviewDate = view.nextReviewDate;
 
   return (
     <main id="content" className="main">
@@ -90,7 +84,7 @@ export default async function TodayPage() {
       />
       <header className="top desk">
         <div>
-          <div className="mono dim">{todayRow ? monthDay(todayRow.date) : monthDay(pace.today)}</div>
+          <div className="mono dim">{todayRow ? monthDay(todayRow.date) : monthDay(view.today)}</div>
           <h1 className="h1" style={{ marginTop: 6 }}>{greeting(user.name)}</h1>
         </div>
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
@@ -137,13 +131,13 @@ export default async function TodayPage() {
           minutes={goal.minutesPerDay}
         />
         <div className="card" style={{ marginTop: 14, padding: "14px 16px", position: "relative", overflow: "hidden", height: 166 }}>
-          <JourneyPath d={MOBILE_PATH} today={dayNumber} miss={missDays} width={320} height={166} sw={0.55} finished={finished} />
+          <JourneyPath d={MOBILE_PATH} today={dayNumber} miss={missedDayNumbers} width={320} height={166} sw={0.55} finished={finished} />
           <Coin compact />
         </div>
         <RoutineNote title={todayRow?.title ?? goal.title} minutes={goal.minutesPerDay} checked={checked} />
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: 14, fontSize: 13 }}>
-          <span><b>{kept.length}</b> of {workSoFar.length} days checked in</span>
-          {nextReview ? <a className="iris" href={dueReview ? `/reviews/${dueReview.reviewWeek}` : "/reviews"} style={{ fontWeight: 700 }}>{dueReview ? `Week ${dueReview.reviewWeek} review` : `Review ${shortDate(nextReview.date)}`}</a> : null}
+          <span><b>{consistency.checked}</b> of {consistency.closed} days checked in</span>
+          {nextReviewDate ? <a className="iris" href={dueReview ? `/reviews/${dueReview}` : "/reviews"} style={{ fontWeight: 700 }}>{dueReview ? `Week ${dueReview} review` : `Review ${shortDate(nextReviewDate)}`}</a> : null}
         </div>
       </div>
 
@@ -151,12 +145,12 @@ export default async function TodayPage() {
         <div style={{ position: "absolute", left: 22, top: 18 }}>
           <div className="mono iris">You are here</div>
           <div className="display" style={{ fontSize: 28, fontWeight: 700 }}>Day {dayNumber}</div>
-          <div className="muted" style={{ fontSize: 13 }}>{goal.unitsDone} of {goal.totalUnits} {unitNoun(goal.unitLabel, goal.totalUnits)} · {daysLeft} days to go</div>
+          <div className="muted" style={{ fontSize: 13 }}>{goal.unitsDone} of {goal.totalUnits} {unitNoun(goal.unitLabel, goal.totalUnits)} · {finished ? "finished" : `${daysLeft} days to go`}</div>
         </div>
         <JourneyPath
           d={DESKTOP_PATH}
           today={dayNumber}
-          miss={missDays}
+          miss={missedDayNumbers}
           width={980}
           height={300}
           reviewLabels
@@ -175,18 +169,18 @@ export default async function TodayPage() {
       <section className="desk" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16, marginTop: 16 }}>
         <article className="card">
           <div className="mono dim">Consistency</div>
-          <div className="h2" style={{ marginTop: 8 }}>{Math.max(0, kept.length - (todayRow && !todayRow.isRest && !checked ? 1 : 0))} of {workSoFar.length} days</div>
+          <div className="h2" style={{ marginTop: 8 }}>{consistency.checked} of {consistency.closed} days</div>
           <div style={{ display: "flex", gap: 6, marginTop: 14 }} aria-hidden="true">
             {recent.map((day) => {
-              const hit = logged.has(day.id);
-              const isToday = day.date === pace.today;
+              const hit = view.checkedIds.has(day.id);
+              const isToday = day.date === view.today;
               return (
                 <span key={day.id} style={{ width: 22, height: 22, borderRadius: 6, background: hit ? "var(--iris)" : isToday ? "var(--iris-t)" : "#fff", border: hit ? "none" : "1.5px dashed var(--line2)" }} />
               );
             })}
           </div>
           <p className="muted" style={{ fontSize: 13, marginTop: 12 }}>
-            {missed.length === 0 ? "Every work day so far." : `${missed.length === 1 ? "One missed" : `${missed.length} missed`}. The rest of the month was redrawn.`}
+            {consistency.closed === 0 ? "No work days behind you yet." : consistency.missed === 0 ? "Every work day so far." : `${consistency.missed === 1 ? "One missed" : `${consistency.missed} missed`}.`}
           </p>
         </article>
         <article className="card">
@@ -195,16 +189,16 @@ export default async function TodayPage() {
           <div className="bar" style={{ marginTop: 16 }} aria-hidden="true">
             <span style={{ width: `${ratio * 100}%` }} />
           </div>
-          <p className="muted" style={{ fontSize: 13, marginTop: 12 }}>{paceLine(goal.endDate, pace.status)}</p>
+          <p className="muted" style={{ fontSize: 13, marginTop: 12 }}>{paceLine(endDate, view.paceStatus)}</p>
         </article>
         <article className="card">
           <div className="mono dim">Next weekly review</div>
-          <div className="h2" style={{ marginTop: 8 }}>{nextReview ? shortDate(nextReview.date) : "Done"}</div>
+          <div className="h2" style={{ marginTop: 8 }}>{nextReviewDate ? shortDate(nextReviewDate) : "Done"}</div>
           <p className="muted" style={{ fontSize: 13, marginTop: 8 }}>
-            {dueReview ? "It's ready now." : nextReview ? `About ${goal.minutesPerDay} minutes.` : "All four reviews are in."}
+            {dueReview ? "It's ready now." : nextReviewDate ? "About 5 minutes." : "All four reviews are in."}
           </p>
           {dueReview ? (
-            <a className="btn btn-ghost btn-sm" href={`/reviews/${dueReview.reviewWeek}`} style={{ marginTop: 14 }}>Week {dueReview.reviewWeek} review</a>
+            <a className="btn btn-ghost btn-sm" href={`/reviews/${dueReview}`} style={{ marginTop: 14 }}>Week {dueReview} review</a>
           ) : (
             <Link className="btn btn-ghost btn-sm" href="/reviews" style={{ marginTop: 14 }}>Preview</Link>
           )}

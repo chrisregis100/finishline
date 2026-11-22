@@ -12,6 +12,7 @@ const protectedPaths = [
   "/goal",
   "/admin",
   "/install",
+  "/reminders",
 ];
 
 export function proxy(request: NextRequest) {

@@ -119,7 +119,7 @@ export function PaceForm({ today }: { today: string }) {
   );
 }
 
-export function BuildingStatus() {
+export function BuildingStatus({ total, label, minutes }: { total?: number; label?: string; minutes?: number }) {
   const [state, setState] = useState<FormState>({ ok: false });
   const started = useRef(false);
   useEffect(() => {
@@ -141,7 +141,12 @@ export function BuildingStatus() {
   }, []);
   return (
     <div className="grid gap-3" aria-live="polite">
-      {["Reading what you still have left", "Placing work days and rest days", "Marking the weekly reviews", "Writing day 1"].map((step) => (
+      {[
+        total ? `Counting ${total} ${label ?? "units"}` : "Counting the units you set",
+        `Fitting ~${minutes ?? 25} min days`,
+        "Placing the weekly reviews",
+        "Setting your finish line",
+      ].map((step) => (
         <p key={step} className="rounded-2xl border border-line bg-white px-4 py-3 text-sm">{step}</p>
       ))}
       {state.message ? <p className="text-sm text-danger">{state.message}</p> : <p className="text-sm text-muted">This usually takes a moment.</p>}

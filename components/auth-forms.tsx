@@ -79,6 +79,15 @@ export function SignUpForm({ google }: { google: boolean }) {
 
 export function ForgotForm() {
   const [state, action] = useActionState(forgotPasswordAction, empty);
+  if (state.ok || state.devLink) {
+    return (
+      <div>
+        <h2 className="h2">Check your email.</h2>
+        <p className="muted" style={{ marginTop: 8 }}>If this environment can send mail, the reset link is on its way. Otherwise use the link below.</p>
+        {state.devLink ? <a href={state.devLink} className="btn btn-primary" style={{ marginTop: 16 }}>Open the reset link</a> : null}
+      </div>
+    );
+  }
   return (
     <form action={action} className="grid gap-4">
       <label className="grid gap-1.5 text-sm font-semibold" htmlFor="email">

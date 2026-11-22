@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ensureDemo } from "@/lib/seed";
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "./design.css";
@@ -44,7 +45,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  await ensureDemo();
   return (
     <html lang="en" className={`${inter.variable} ${display.variable} ${mono.variable}`}>
       <body className="min-h-dvh antialiased">

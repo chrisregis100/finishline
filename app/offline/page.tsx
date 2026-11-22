@@ -11,8 +11,8 @@ export default function OfflinePage() {
   return (
     <main id="content" style={{ minHeight: "100dvh", display: "grid", placeItems: "center", padding: 24 }}>
       <div style={{ width: "min(480px, 100%)" }}>
-        <p className="mono dim">Offline</p>
-        <h1 className="h1" style={{ marginTop: 8 }}>{snapshot?.title ?? "You're offline."}</h1>
+        <p className="banner off" role="status">You&apos;re offline. Today&apos;s plan is saved on this device. A check-in waits until you&apos;re back.</p>
+        <h1 className="h1" style={{ marginTop: 16 }}>{snapshot?.title ?? "You're offline."}</h1>
         {snapshot ? (
           <article className="card" style={{ marginTop: 16 }}>
             <p className="mono dim">{snapshot.dayLabel}</p>

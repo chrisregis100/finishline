@@ -16,21 +16,31 @@ import { inputClass } from "./ui";
 
 const empty: FormState = { ok: false };
 
-export function ProfileForms({ name, email }: { name: string; email: string }) {
+export function ProfileForms({
+  name,
+  email,
+  only = "all",
+}: {
+  name: string;
+  email: string;
+  only?: "all" | "name" | "security" | "photo" | "delete";
+}) {
   return (
-    <div className="grid gap-4">
-      <NameForm name={name} />
-      <EmailForm email={email} />
-      <PasswordForm />
-      <PhotoForm />
-      <Card>
-        <Mono>Reminders</Mono>
-        <h2 className="mt-1 font-semibold">Daily check-in reminders</h2>
-        <p className="mt-2 text-sm leading-6 text-muted">
-          Web Push is not part of this build. There is no permission prompt and no reminder is sent. Open Today on the days you scheduled.
-        </p>
-      </Card>
-      <DeleteForm />
+    <div style={{ display: "grid", gap: 16 }}>
+      {only === "all" || only === "name" ? <NameForm name={name} /> : null}
+      {only === "all" || only === "security" ? <EmailForm email={email} /> : null}
+      {only === "all" || only === "security" ? <PasswordForm /> : null}
+      {only === "all" || only === "photo" ? <PhotoForm /> : null}
+      {only === "all" ? (
+        <article className="card">
+          <h2 className="h3">Reminders</h2>
+          <p className="muted" style={{ marginTop: 8 }}>
+            Web Push is not part of this build. There is no permission prompt and no reminder is sent.
+          </p>
+          <a className="btn btn-ghost btn-sm" href="/reminders" style={{ marginTop: 12 }}>One nudge a day</a>
+        </article>
+      ) : null}
+      {only === "all" || only === "delete" ? <DeleteForm /> : null}
     </div>
   );
 }

@@ -1,9 +1,10 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "./auth";
-import { devCheckoutEnabled, emailConfigured, isAdminEmail, safeNext, stripeConfigured } from "./config";
+import { devCheckoutEnabled, devToolsEnabled, emailConfigured, isAdminEmail, safeNext, stripeConfigured } from "./config";
 import {
   completeUnits,
   currentGoal,
@@ -404,16 +405,18 @@ export async function deleteAccountAction(_prev: FormState, formData: FormData):
 }
 
 export async function devShiftAction(formData: FormData) {
-  if (process.env.ENABLE_DEV_TOOLS !== "1") redirect("/today");
+  if (!devToolsEnabled()) redirect("/today");
   const user = await requireUser();
   const day = Number(formData.get("day"));
   await shiftGoalToDay(user.id, day);
+  revalidatePath("/", "layout");
   redirect("/today");
 }
 
 export async function devCompleteAction() {
-  if (process.env.ENABLE_DEV_TOOLS !== "1") redirect("/today");
+  if (!devToolsEnabled()) redirect("/today");
   const user = await requireUser();
   await completeUnits(user.id);
+  revalidatePath("/", "layout");
   redirect("/finish");
 }

@@ -7,8 +7,9 @@ export default function NotFound() {
       <div style={{ width: "min(480px, 100%)" }}>
         <Brand />
         <p className="mono dim" style={{ marginTop: 28 }}>404</p>
-        <h1 className="h1" style={{ marginTop: 8 }}>That page isn&apos;t on the plan.</h1>
-        <Link className="btn btn-primary" href="/" style={{ marginTop: 20 }}>Back to FinishLine</Link>
+        <h1 className="h1" style={{ marginTop: 8 }}>This path doesn&apos;t go anywhere.</h1>
+        <p className="muted" style={{ marginTop: 8 }}>The page moved, or the link is wrong.</p>
+        <Link className="btn btn-primary" href="/today" style={{ marginTop: 20 }}>Back to Today</Link>
       </div>
     </main>
   );

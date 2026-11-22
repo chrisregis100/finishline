@@ -11,7 +11,7 @@ export default async function NewGoalPage() {
   return (
     <main id="content" className="main" style={{ display: "grid", gap: 16, maxWidth: 640 }}>
       <p className="mono dim">New month</p>
-      <h1 className="h1">Schedule another goal.</h1>
+      <h1 className="h1">Schedule a new goal.</h1>
       <article className="card">
         <p>A new month is another {money(PRICE_CENTS)} payment, for a new course, book, or program. If you finish that one, you can request {money(REFUND_CENTS)} back again.</p>
         {blocked ? (

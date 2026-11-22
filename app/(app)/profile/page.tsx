@@ -18,6 +18,12 @@ export default async function ProfilePage() {
           <p className="muted">{user.email}</p>
         </div>
       </div>
+      <nav style={{ display: "flex", gap: 8, flexWrap: "wrap" }} aria-label="Account">
+        <a className="btn btn-ghost btn-sm" href="/profile/edit">Edit profile</a>
+        <a className="btn btn-ghost btn-sm" href="/profile/security">Email & password</a>
+        <a className="btn btn-ghost btn-sm" href="/profile/photo">Photo</a>
+        <a className="btn btn-ghost btn-sm" href="/profile/delete">Delete account</a>
+      </nav>
       <ProfileForms name={user.name} email={user.email} />
       <a className="btn btn-ghost" href="/install">Install FinishLine</a>
       <form action={signOutAction} className="mob">

@@ -24,7 +24,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
     <Wizard step="Step 4 of 4" title="Checkout." lede={`${price} for 30 days of ${goal.title}. Finish the units you set and you can request ${refund} back.`}>
       {params.canceled || goal.paymentStatus === "failed" ? (
         <p className="banner err" role="status" style={{ marginBottom: 16 }}>
-          The payment didn&apos;t go through. You can try again. Nothing was started.
+          Your card was declined. You weren&apos;t charged. Try again, or ask your bank.
         </p>
       ) : null}
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.1fr) minmax(0,.9fr)", gap: 18 }} className="checkout-grid">

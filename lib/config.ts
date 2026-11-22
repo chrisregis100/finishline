@@ -12,7 +12,7 @@ export function devCheckoutEnabled() {
 }
 
 export function devToolsEnabled() {
-  return process.env.ENABLE_DEV_TOOLS === "1";
+  return process.env.NODE_ENV !== "production" && process.env.ENABLE_DEV_TOOLS === "1";
 }
 
 export function googleEnabled() {

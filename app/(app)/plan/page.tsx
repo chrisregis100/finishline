@@ -1,6 +1,6 @@
-import { civilToday, describeWeekdays } from "@/lib/domain/dates";
+import { describeWeekdays } from "@/lib/domain/dates";
 import { weekdaysFor } from "@/lib/domain/plan";
-import { checkInsFor, currentGoal, planFor } from "@/lib/data";
+import { loadMonth } from "@/lib/month";
 import { dayWord, shortDate, weekRows } from "@/lib/present";
 import { requireUser } from "@/lib/session";
 
@@ -8,8 +8,9 @@ export const dynamic = "force-dynamic";
 
 export default async function PlanPage() {
   const user = await requireUser();
-  const goal = await currentGoal(user.id);
-  if (!goal || goal.status === "draft" || goal.status === "pending_payment") {
+  const view = await loadMonth(user.id);
+  const goal = view?.goal;
+  if (!view || !goal) {
     return (
       <main id="content" className="main">
         <h1 className="h1">No plan yet.</h1>
@@ -18,10 +19,9 @@ export default async function PlanPage() {
       </main>
     );
   }
-  const days = await planFor(goal.id);
-  const logs = await checkInsFor(goal.id);
-  const logged = new Set(logs.map((log) => log.planDayId));
-  const today = civilToday(goal.timezone);
+  const days = view.days;
+  const logged = view.checkedIds;
+  const today = view.today;
   const byDate = new Map(days.map((day) => [day.date, day]));
   const rows = weekRows(days.map((day) => day.date));
   const studyDays = days.filter((day) => !day.isRest).length;
@@ -33,7 +33,7 @@ export default async function PlanPage() {
           <div className="mono dim">{describeWeekdays(weekdaysFor(goal.daysPerWeek))} · {goal.minutesPerDay} min</div>
           <h1 className="h1" style={{ marginTop: 6 }}>{goal.title}</h1>
         </div>
-        <div className="mono dim">{shortDate(goal.startDate)} – {shortDate(goal.endDate)}</div>
+        <div className="mono dim">{shortDate(goal.startDate)} – {shortDate(view.endDate)}</div>
       </div>
       <div className="desk" style={{ display: "grid", gridTemplateColumns: "repeat(6,1fr)", gap: 10, marginTop: 22 }}>
         {[
@@ -42,7 +42,7 @@ export default async function PlanPage() {
           [String(goal.minutesPerDay), "min a day"],
           [String(reviews), "reviews"],
           [String(goal.unitsDone), "done"],
-          [shortDate(goal.endDate), "finish"],
+          [shortDate(view.endDate), "finish"],
         ].map(([value, label]) => (
           <div key={label} className="card" style={{ padding: "14px 16px" }}>
             <div className="h3">{value}</div>

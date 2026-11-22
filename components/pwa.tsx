@@ -18,7 +18,13 @@ export function SyncQueue() {
     async function flush() {
       if (!navigator.onLine) {
         const queued = await readQueue();
-        if (!stop && queued.length) setNote(`${queued.length} check-in${queued.length === 1 ? "" : "s"} queued until you're online.`);
+        if (!stop) {
+          setNote(
+            queued.length
+              ? "Offline. Your check-in is saved and waiting to send."
+              : "You're offline. Today's plan is saved on this device. Check in anyway — it sends when you're back.",
+          );
+        }
         return;
       }
       const queued = await readQueue();
@@ -34,15 +40,21 @@ export function SyncQueue() {
         });
         if (response.ok || response.status === 409) await removeQueued(item.clientId);
       }
-      if (!stop) setNote("Queued check-ins synced.");
+      if (!stop) setNote("Back online. Check-in sent.");
     }
     void flush();
     window.addEventListener("online", flush);
+    window.addEventListener("offline", flush);
     return () => {
       stop = true;
       window.removeEventListener("online", flush);
+      window.removeEventListener("offline", flush);
     };
   }, []);
   if (!note) return null;
-  return <p className="mx-4 mt-3 rounded-2xl bg-[#F4F0FF] px-3 py-2 text-sm text-violet-ink lg:mx-0" role="status">{note}</p>;
+  return (
+    <p className={note.startsWith("Back online") ? "banner" : "banner off"} role="status" style={{ margin: "16px 28px 0" }}>
+      {note}
+    </p>
+  );
 }

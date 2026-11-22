@@ -20,7 +20,7 @@ export function CheckInForm() {
     try {
       if (!navigator.onLine) {
         await enqueueCheckIn({ clientId, outcome, note, createdAt: new Date().toISOString() });
-        setMessage("Queued. The coach note arrives when you're back online.");
+        setMessage("Offline. Your check-in is saved and waiting to send.");
         return;
       }
       const result = await checkInAction({ outcome, note, clientId });
@@ -29,10 +29,10 @@ export function CheckInForm() {
         return;
       }
       setReply(result.reply ?? null);
-      setMessage(result.message ?? "Saved.");
+      setMessage(null);
     } catch {
       await enqueueCheckIn({ clientId, outcome, note, createdAt: new Date().toISOString() });
-      setMessage("We couldn't reach FinishLine. The check-in is queued on this device.");
+      setMessage("Offline. Your check-in is saved and waiting to send.");
     } finally {
       setPending(false);
     }
@@ -71,7 +71,7 @@ export function CheckInForm() {
         <textarea id="note" value={note} onChange={(event) => setNote(event.target.value)} maxLength={500} className="input" data-testid="check-in-note" />
       </label>
       {error ? <p className="banner err" role="alert">{error}</p> : null}
-      {message ? <p role="status">{message}</p> : null}
+      {message ? <p className="banner off" role="status">{message}</p> : null}
       <button type="submit" disabled={pending} data-testid="check-in-submit" className="btn btn-primary">
         {pending ? "Saving…" : "Save check-in"}
       </button>

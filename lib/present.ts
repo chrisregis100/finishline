@@ -59,10 +59,9 @@ export function lessonRows(day: {
   isRest: boolean;
   minutes: number;
 }) {
-  if (day.isRest || day.unitStart === null || day.unitEnd === null || day.targetUnits < 1) {
-    return [{ label: day.title, minutes: day.minutes }];
-  }
+  if (day.isRest || day.unitStart === null || day.unitEnd === null || day.targetUnits < 1) return [];
   const count = day.unitEnd - day.unitStart + 1;
+  if (count <= 1) return [];
   if (count > 4) return [{ label: day.title, minutes: day.minutes }];
   const each = Math.max(1, Math.round(day.minutes / count));
   const noun = unitNoun(day.unitLabel, 1);

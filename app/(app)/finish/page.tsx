@@ -58,9 +58,17 @@ export default async function FinishPage() {
         </>
       ) : goal.status === "unfinished" ? (
         <>
-          <h1 className="h1">The month closed.</h1>
-          <p className="muted" style={{ marginTop: 10, maxWidth: 460 }}>{"reason" in decision ? decision.reason : ""} You completed {goal.unitsDone} of {goal.totalUnits} {goal.unitLabel}. The {money(goal.amountCents)} stays.</p>
-          <a className="btn btn-primary" href="/goal/new" style={{ marginTop: 20 }}>Schedule a new month</a>
+          <h1 className="h1">Not finished. Not wasted.</h1>
+          <p className="muted" style={{ marginTop: 10, maxWidth: 460 }}>You made it through {goal.unitsDone} of {goal.totalUnits} {goal.unitLabel}. The course is still yours.</p>
+          <article className="card" style={{ marginTop: 18, textAlign: "left", width: "min(420px, 100%)" }}>
+            <div className="mono">The outcome</div>
+            <p style={{ marginTop: 10 }}>We keep the {money(goal.amountCents)}.</p>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 14 }}><span>Paid</span><b>{money(goal.amountCents)}</b></div>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8 }}><span>Refund</span><b>$0</b></div>
+            <p className="muted" style={{ marginTop: 12 }}>{"reason" in decision ? decision.reason : `The goal was all ${goal.totalUnits} ${goal.unitLabel}. You reached ${goal.unitsDone}. There's no $40 refund this time.`}</p>
+          </article>
+          <a className="btn btn-primary" href="/goal/new" style={{ marginTop: 20 }}>Schedule a new goal <span className="tag">$79</span></a>
+          <a className="btn btn-ghost" href="/plan" style={{ marginTop: 10 }}>See what&apos;s left</a>
         </>
       ) : (
         <>
