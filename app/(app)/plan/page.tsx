@@ -73,7 +73,7 @@ export default async function PlanPage() {
           </section>
         ))}
       </div>
-      <div className="desk" style={{ display: "grid", gap: 14, marginTop: 22 }}>
+      <div className="desk plan-calendar" style={{ display: "grid", gap: 14, marginTop: 22 }}>
         {rows.map((row, index) => (
           <div className="wk" key={index}>
             <div>
@@ -95,7 +95,7 @@ export default async function PlanPage() {
               return (
                 <div key={day.id} className={classes}>
                   <div className="mono dim">{dayWord(day.date)} {day.dayNumber}</div>
-                  <div className="l" style={{ fontSize: 13, fontWeight: 650 }}>{day.isRest ? "Rest" : day.title}</div>
+                  <div className="l">{day.isRest ? "Rest" : day.title}</div>
                 </div>
               );
             })}
