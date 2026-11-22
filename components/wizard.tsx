@@ -7,9 +7,9 @@ export function Wizard({ step, title, lede, children }: { step: string; title: s
   const current = Number(step.match(/\d/)?.[0] ?? "1");
   return (
     <div style={{ minHeight: "100dvh", background: "var(--page)" }}>
-      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "22px 32px", gap: 16 }}>
+      <header className="wizard-head">
         <Brand />
-        <ol style={{ display: "flex", gap: 18, listStyle: "none", fontSize: 13, fontWeight: 600 }} aria-label="Setup">
+        <ol className="wizard-steps" aria-label="Setup">
           {steps.map((label, index) => (
             <li key={label} className={index + 1 === current ? "iris" : "dim"}>
               {index + 1 < current ? "✓ " : `${index + 1} `}
@@ -23,7 +23,7 @@ export function Wizard({ step, title, lede, children }: { step: string; title: s
       </header>
       <main id="content" style={{ width: "min(760px, calc(100% - 40px))", margin: "0 auto", paddingBottom: 64 }}>
         <p className="mono iris">{step}</p>
-        <h1 className="h1" style={{ marginTop: 10, fontSize: 46 }}>{title}</h1>
+        <h1 className="h1 wizard-title" style={{ marginTop: 10 }}>{title}</h1>
         <p className="muted" style={{ marginTop: 10, fontSize: 16 }}>{lede}</p>
         <div style={{ marginTop: 28 }}>{children}</div>
       </main>

@@ -11,7 +11,7 @@ export default async function OnboardingPage() {
   if (goal?.status === "active") {
     return (
       <Wizard step="Month in progress" title="You already have a month" lede="Finish it, or wait until the end date, before starting another paid month.">
-        <a className="inline-flex h-12 items-center rounded-[14px] bg-violet-deep px-4 font-semibold text-white" href="/today">Go to today</a>
+        <a className="btn btn-primary" href="/today" style={{ marginTop: 8 }}>Go to today</a>
       </Wizard>
     );
   }

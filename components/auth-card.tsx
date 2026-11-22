@@ -28,7 +28,7 @@ export function AuthCard({ title, lede, children }: { title: string; lede: strin
           labels={[1, 3]}
           labelDy={{ 7: 22, 21: 24 }}
         />
-        <div className="coin" style={{ position: "absolute", left: 654, top: 46, width: 112, height: 112, transform: "rotate(8deg)" }}>
+        <div className="coin" style={{ position: "absolute", right: 36, top: 40, width: 112, height: 112, transform: "rotate(8deg)" }}>
           <div>
             <b style={{ fontSize: 34 }}>+$40</b>
             <small>your refund</small>

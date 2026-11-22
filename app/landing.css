@@ -148,7 +148,7 @@ position:absolute;top:-34px;left:113.6px;right:113.6px;height:2px;background:lin
 position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--iris)}
 .fl-land /* showcase */
 .show{
-display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px}
+display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:60px}
 .fl-land .panel{
 padding:30px;min-height:520px}
 .fl-land .chat{
@@ -158,7 +158,7 @@ align-self:flex-end}
 .fl-land .chat .bubble{
 max-width:78%;font-size:15px}
 .fl-land .wk{
-display:flex;align-items:flex-end;gap:12px;height:170px;margin-top:28px;padding:0 4px;border-bottom:1px solid var(--line)}
+display:flex;align-items:flex-end;gap:12px;height:170px;margin-top:28px;padding:0 4px;border-bottom:1px solid var(--line);min-width:0}
 .fl-land .wk div{
 flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:flex-end;height:100%}
 .fl-land .wk b{
@@ -230,7 +230,8 @@ padding:64px 0 48px;margin-top:100px;border-top:1px solid var(--line)}
   .fl-land nav{height:auto;padding:16px 0;gap:10px}
   .fl-land nav a,.fl-land .brand{white-space:nowrap}
   .fl-land .brand{font-size:17px;gap:8px}
-  .fl-land .hero{padding:28px 0 8px}
+  .fl-land .hero{padding:28px 0 8px;overflow:clip}
+  .fl-land .final-art{display:none !important}
   .fl-land .stage-fit{max-width:520px;margin-inline:auto}
   .fl-land .h1{font-size:clamp(36px,10.5vw,56px)}
   .fl-land .sub{font-size:17px}
@@ -259,6 +260,7 @@ padding:64px 0 48px;margin-top:100px;border-top:1px solid var(--line)}
   .fl-land .step:last-child{grid-column:1 / -1}
 }
 
+.fl-land .hero{overflow:clip}
 .fl-land text{font-family:var(--font-jetbrains),'JetBrains Mono',monospace}
 .fl-land .qa .q{cursor:pointer}
 .fl-land .qa .a{display:none}

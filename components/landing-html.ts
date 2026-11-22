@@ -2,9 +2,9 @@ export const landingHtml = `
 
 <!-- ============ HERO ============ -->
 <section id="hero">
-  <div class="glow" style="width:700px;height:520px;left:720px;top:40px;background:rgba(124,92,255,.13)">
+  <div class="glow" style="width:700px;height:520px;right:-80px;top:40px;background:rgba(124,92,255,.13)">
 </div>
-  <div class="glow" style="width:300px;height:260px;left:1120px;top:420px;background:rgba(255,197,61,.22)">
+  <div class="glow" style="width:300px;height:260px;right:40px;top:420px;background:rgba(255,197,61,.22)">
 </div>
   <div class="grid-bg">
 </div>

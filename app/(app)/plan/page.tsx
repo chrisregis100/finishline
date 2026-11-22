@@ -30,12 +30,13 @@ export default async function PlanPage() {
     <main id="content" className="main">
       <div className="top">
         <div>
-          <div className="mono dim">{describeWeekdays(weekdaysFor(goal.daysPerWeek))} · {goal.minutesPerDay} min</div>
+          <div className="mono dim desk">{describeWeekdays(weekdaysFor(goal.daysPerWeek))} · {goal.minutesPerDay} min</div>
+          <div className="mono dim mob">{goal.daysPerWeek} days a week · {goal.minutesPerDay} min</div>
           <h1 className="h1" style={{ marginTop: 6 }}>{goal.title}</h1>
         </div>
         <div className="mono dim">{shortDate(goal.startDate)} – {shortDate(view.endDate)}</div>
       </div>
-      <div className="desk" style={{ display: "grid", gridTemplateColumns: "repeat(6,1fr)", gap: 10, marginTop: 22 }}>
+      <div className="desk" style={{ display: "grid", gridTemplateColumns: "repeat(6,minmax(0,1fr))", gap: 10, marginTop: 22 }}>
         {[
           [String(goal.totalUnits), goal.unitLabel],
           [String(studyDays), "study days"],
@@ -50,7 +51,29 @@ export default async function PlanPage() {
           </div>
         ))}
       </div>
-      <div style={{ display: "grid", gap: 14, marginTop: 22 }}>
+      <div className="plan-list">
+        {rows.map((row, index) => (
+          <section key={index}>
+            <div className="mono dim">Week {index + 1}</div>
+            <div style={{ fontWeight: 700, marginTop: 4 }}>{row.find(Boolean) ? shortDate(row.find(Boolean)!) : ""}</div>
+            {row.map((date) => {
+              if (!date) return null;
+              const day = byDate.get(date);
+              if (!day) return null;
+              return (
+                <div key={day.id} className={day.date === today ? "plan-day on" : "plan-day"}>
+                  <div className="when">
+                    <div className="mono dim">{dayWord(day.date)}</div>
+                    <div style={{ fontWeight: 700 }}>{day.dayNumber}</div>
+                  </div>
+                  <div style={{ fontWeight: 650 }}>{day.isRest ? "Rest" : day.title}</div>
+                </div>
+              );
+            })}
+          </section>
+        ))}
+      </div>
+      <div className="desk" style={{ display: "grid", gap: 14, marginTop: 22 }}>
         {rows.map((row, index) => (
           <div className="wk" key={index}>
             <div>
