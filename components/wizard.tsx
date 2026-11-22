@@ -1,20 +1,31 @@
-import { Wordmark } from "./logo";
+import { Brand } from "./mark";
 import { signOutAction } from "@/lib/actions";
 
+const steps = ["Course", "Time", "Plan", "Checkout"];
+
 export function Wizard({ step, title, lede, children }: { step: string; title: string; lede: string; children: React.ReactNode }) {
+  const current = Number(step.match(/\d/)?.[0] ?? "1");
   return (
-    <div className="min-h-dvh">
-      <header className="mx-auto flex max-w-xl items-center justify-between px-4 py-4">
-        <Wordmark />
+    <div style={{ minHeight: "100dvh", background: "var(--page)" }}>
+      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "22px 32px", gap: 16 }}>
+        <Brand />
+        <ol style={{ display: "flex", gap: 18, listStyle: "none", fontSize: 13, fontWeight: 600 }} aria-label="Setup">
+          {steps.map((label, index) => (
+            <li key={label} className={index + 1 === current ? "iris" : "dim"}>
+              {index + 1 < current ? "✓ " : `${index + 1} `}
+              {label}
+            </li>
+          ))}
+        </ol>
         <form action={signOutAction}>
-          <button className="rounded-lg px-2 py-1 text-sm font-semibold text-muted" type="submit">Sign out</button>
+          <button className="btn btn-text" type="submit">Sign out</button>
         </form>
       </header>
-      <main id="content" className="mx-auto w-full max-w-xl px-4 pb-16">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-violet-ink">{step}</p>
-        <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight">{title}</h1>
-        <p className="mt-2 text-muted">{lede}</p>
-        <div className="mt-6">{children}</div>
+      <main id="content" style={{ width: "min(760px, calc(100% - 40px))", margin: "0 auto", paddingBottom: 64 }}>
+        <p className="mono iris">{step}</p>
+        <h1 className="h1" style={{ marginTop: 10, fontSize: 46 }}>{title}</h1>
+        <p className="muted" style={{ marginTop: 10, fontSize: 16 }}>{lede}</p>
+        <div style={{ marginTop: 28 }}>{children}</div>
       </main>
     </div>
   );

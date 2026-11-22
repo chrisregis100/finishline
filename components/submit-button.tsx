@@ -16,20 +16,17 @@ export function SubmitButton({
 }) {
   const { pending } = useFormStatus();
   const styles = {
-    primary: "bg-violet-deep text-white hover:bg-violet-ink",
-    gold: "bg-gold text-[#3A2500]",
-    ghost: "border border-line bg-white text-ink",
-    danger: "bg-danger text-white",
+    primary: "btn btn-primary",
+    gold: "btn btn-gold",
+    ghost: "btn btn-ghost",
+    danger: "btn btn-danger",
   }[variant];
   return (
     <button
       type="submit"
       disabled={pending}
-      className={cn(
-        "inline-flex h-12 w-full items-center justify-center rounded-[14px] px-4 text-[15px] font-semibold disabled:opacity-60",
-        styles,
-        className,
-      )}
+      className={cn(styles, className)}
+      style={{ width: "100%" }}
     >
       {pending ? pendingLabel : children}
     </button>

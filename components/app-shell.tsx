@@ -1,99 +1,152 @@
 "use client";
 
-import { BarChart3, Check, Route, SunMedium, UserRound } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { signOutAction } from "@/lib/actions";
-import { Logo } from "./logo";
+import { Brand, Mark } from "./mark";
 import { PwaRegister, SyncQueue } from "./pwa";
 
-const tabs = [
-  { href: "/today", label: "Today", icon: SunMedium },
-  { href: "/plan", label: "Plan", icon: Route },
-  { href: "/check-in", label: "Check-in", icon: Check },
-  { href: "/reviews", label: "Reviews", icon: BarChart3 },
-  { href: "/profile", label: "Profile", icon: UserRound },
-];
+export interface ShellDot {
+  kind: "" | "d" | "t" | "m" | "e";
+}
 
 export function AppShell({
   name,
+  email,
   goalTitle,
-  dayLabel,
+  dayNumber,
+  endLabel,
+  dots,
+  reviewBadge,
+  checkInDue,
   children,
 }: {
   name: string;
+  email: string;
   goalTitle?: string | null;
-  dayLabel?: string | null;
+  dayNumber?: number | null;
+  endLabel?: string | null;
+  dots?: ShellDot["kind"][];
+  reviewBadge?: string | null;
+  checkInDue?: boolean;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const desktop = [
+    { href: "/today", label: "Today" },
+    { href: "/plan", label: "Plan" },
+    { href: "/reviews", label: "Reviews", badge: reviewBadge },
+    { href: "/profile", label: "Settings" },
+  ];
+  const mobile = [
+    { href: "/today", label: "Today" },
+    { href: "/plan", label: "Plan" },
+    { href: "/check-in", label: "Check-in", badge: checkInDue },
+    { href: "/reviews", label: "Reviews" },
+    { href: "/profile", label: "Profile" },
+  ];
+  const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const initials = name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[240px_1fr]">
+    <div className="app">
       <PwaRegister />
-      <aside className="hidden border-r border-line bg-white lg:flex lg:min-h-dvh lg:flex-col lg:px-4 lg:py-5">
-        <a href="/today" className="flex items-center gap-2 rounded-lg" aria-label="Today">
-          <Logo />
-          <span className="font-display text-lg font-semibold">FinishLine</span>
-        </a>
-        <nav className="mt-8 grid gap-1" aria-label="App">
-          {tabs.map((tab) => {
-            const active = pathname === tab.href || pathname.startsWith(`${tab.href}/`);
-            const Icon = tab.icon;
-            return (
-              <a
-                key={tab.href}
-                href={tab.href}
-                aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold ${active ? "bg-[#F4F0FF] text-violet-ink" : "text-muted hover:bg-bg"}`}
-              >
-                <Icon size={18} aria-hidden="true" />
-                {tab.label}
-              </a>
-            );
-          })}
+      <aside className="side">
+        <Brand href="/today" />
+        <nav className="nav" aria-label="App">
+          {desktop.map((item) => (
+            <a key={item.href} href={item.href} aria-current={active(item.href) ? "page" : undefined} className={active(item.href) ? "on" : undefined}>
+              <NavIcon name={item.label} />
+              {item.label}
+              {item.badge ? <span className="count">{item.badge}</span> : null}
+            </a>
+          ))}
         </nav>
-        <div className="mt-auto rounded-2xl border border-line p-3">
-          <p className="truncate text-sm font-semibold">{goalTitle || "No month yet"}</p>
-          <p className="text-xs text-muted">{dayLabel || name}</p>
+        {goalTitle ? (
+          <div className="side-course">
+            <div className="mono dim">Finishing</div>
+            <div style={{ fontWeight: 700, marginTop: 4 }}>{goalTitle}</div>
+            <div className="minidots" aria-hidden="true">
+              {(dots ?? []).map((kind, index) => (
+                <i key={index} className={kind || undefined} />
+              ))}
+            </div>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8, fontSize: 12 }}>
+              <span className="muted">{dayNumber ? `Day ${dayNumber} of 30` : "This month"}</span>
+              <span className="gold" style={{ fontWeight: 700 }}>{endLabel}</span>
+            </div>
+          </div>
+        ) : null}
+        <div className="user">
+          <div className="avatar" aria-hidden="true">{initials}</div>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontWeight: 700, fontSize: 14 }}>{name}</div>
+            <div className="dim" style={{ fontSize: 12, overflow: "hidden", textOverflow: "ellipsis" }}>{email}</div>
+            <form action={signOutAction}>
+              <button className="btn btn-text" type="submit" style={{ padding: 0, height: "auto", marginTop: 4 }}>
+                Sign out
+              </button>
+            </form>
+          </div>
         </div>
-        <form action={signOutAction} className="mt-3">
-          <button className="rounded-lg px-2 py-1 text-sm font-semibold text-muted" type="submit">Sign out</button>
-        </form>
       </aside>
-      <div className="min-w-0">
-        <div className="flex items-center justify-between px-4 py-3 lg:hidden">
-          <a href="/today" className="flex items-center gap-2" aria-label="Today">
-            <Logo className="h-7 w-7" />
-            <span className="font-display font-semibold">FinishLine</span>
-          </a>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{dayLabel}</p>
-        </div>
+      <div style={{ minWidth: 0 }}>
         <SyncQueue />
-        <div className="safe-bottom mx-auto w-full max-w-3xl px-4 py-2 lg:py-8">{children}</div>
+        {children}
       </div>
-      <nav
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 backdrop-blur lg:hidden"
-        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-        aria-label="App"
-      >
-        <ul className="grid grid-cols-5">
-          {tabs.map((tab) => {
-            const active = pathname === tab.href || pathname.startsWith(`${tab.href}/`);
-            const Icon = tab.icon;
-            return (
-              <li key={tab.href}>
-                <a
-                  href={tab.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? "text-violet-ink" : "text-muted"}`}
-                >
-                  <Icon size={20} aria-hidden="true" />
-                  {tab.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+      <nav className="tabbar" aria-label="App">
+        {mobile.map((item) => (
+          <a key={item.href} href={item.href} aria-current={active(item.href) ? "page" : undefined} className={active(item.href) ? "on" : undefined}>
+            <NavIcon name={item.label === "Check-in" ? "Check-in" : item.label === "Profile" ? "Settings" : item.label} />
+            {item.label}
+            {item.badge ? <span className="badge" /> : null}
+          </a>
+        ))}
       </nav>
+      <span className="sr-only"><Mark /></span>
     </div>
+  );
+}
+
+function NavIcon({ name }: { name: string }) {
+  const common = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (name === "Today") {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+      </svg>
+    );
+  }
+  if (name === "Plan") {
+    return (
+      <svg {...common}>
+        <path d="M4 6h16M4 12h10M4 18h7" />
+      </svg>
+    );
+  }
+  if (name === "Reviews") {
+    return (
+      <svg {...common}>
+        <path d="M4 19V9M10 19V5M16 19v-7M21 19H3" />
+      </svg>
+    );
+  }
+  if (name === "Check-in") {
+    return (
+      <svg {...common}>
+        <path d="M5 12.5 9.2 17 19 7" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <circle cx="12" cy="8" r="3" />
+      <path d="M5 19c1.5-3 3.8-4.5 7-4.5S17.5 16 19 19" />
+    </svg>
   );
 }

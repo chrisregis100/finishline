@@ -1,9 +1,14 @@
 export default function Loading() {
   return (
-    <main className="mx-auto grid min-h-dvh max-w-xl content-center gap-3 px-4" aria-busy="true" aria-live="polite">
-      <div className="h-4 w-24 animate-pulse rounded bg-[#E7E7F0]" />
-      <div className="h-10 w-2/3 animate-pulse rounded bg-[#E7E7F0]" />
-      <div className="h-32 animate-pulse rounded-[22px] bg-white" />
+    <main className="main" aria-busy="true" aria-live="polite">
+      <div className="sk" style={{ width: 120, height: 12 }} />
+      <div className="sk" style={{ width: "46%", height: 36, marginTop: 14 }} />
+      <div className="sk" style={{ height: 180, marginTop: 18 }} />
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12, marginTop: 16 }}>
+        <div className="sk" style={{ height: 120 }} />
+        <div className="sk" style={{ height: 120 }} />
+        <div className="sk" style={{ height: 120 }} />
+      </div>
     </main>
   );
 }

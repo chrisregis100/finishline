@@ -9,19 +9,22 @@ export default function OfflinePage() {
     void readSnapshot().then(setSnapshot);
   }, []);
   return (
-    <main id="content" className="mx-auto flex min-h-dvh max-w-lg flex-col justify-center px-4">
-      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Offline</p>
-      <h1 className="mt-2 font-display text-4xl font-semibold">{snapshot?.title ?? "You're offline"}</h1>
-      {snapshot ? (
-        <div className="mt-4 rounded-[22px] border border-line bg-white p-5">
-          <p className="font-mono text-[11px] uppercase text-muted">{snapshot.dayLabel}</p>
-          <p className="mt-2 text-xl font-semibold">{snapshot.task}</p>
-          <p className="mt-1 text-sm text-muted">{snapshot.detail}</p>
-          <p className="mt-3 text-sm">{snapshot.unitsDone} of {snapshot.totalUnits} {snapshot.unitLabel}</p>
-        </div>
-      ) : (
-        <p className="mt-3 text-muted">Today will show here after you&apos;ve opened it once while online. A check-in you queued will sync when the connection returns.</p>
-      )}
+    <main id="content" style={{ minHeight: "100dvh", display: "grid", placeItems: "center", padding: 24 }}>
+      <div style={{ width: "min(480px, 100%)" }}>
+        <p className="mono dim">Offline</p>
+        <h1 className="h1" style={{ marginTop: 8 }}>{snapshot?.title ?? "You're offline."}</h1>
+        {snapshot ? (
+          <article className="card" style={{ marginTop: 16 }}>
+            <p className="mono dim">{snapshot.dayLabel}</p>
+            <p className="h3" style={{ marginTop: 8 }}>{snapshot.task}</p>
+            <p className="muted" style={{ marginTop: 6 }}>{snapshot.detail}</p>
+            <p style={{ marginTop: 12 }}>{snapshot.unitsDone} of {snapshot.totalUnits} {snapshot.unitLabel}</p>
+            <p className="dim" style={{ marginTop: 8 }}>Queued check-ins sync when the connection returns.</p>
+          </article>
+        ) : (
+          <p className="muted" style={{ marginTop: 12 }}>Today will show here after you&apos;ve opened it once while online.</p>
+        )}
+      </div>
     </main>
   );
 }

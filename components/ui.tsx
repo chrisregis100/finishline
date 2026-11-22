@@ -56,14 +56,12 @@ export function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid gap-1.5">
-      <label htmlFor={name} className="text-sm font-semibold">
-        {label}
-      </label>
+    <div className="field">
+      <label htmlFor={name}>{label}</label>
       {children}
-      {hint ? <p className="text-sm text-muted">{hint}</p> : null}
+      {hint ? <p className="hint">{hint}</p> : null}
       {error ? (
-        <p id={`${name}-error`} className="text-sm font-medium text-danger">
+        <p id={`${name}-error`} className="banner err">
           {error}
         </p>
       ) : null}
@@ -71,8 +69,7 @@ export function Field({
   );
 }
 
-export const inputClass =
-  "h-12 w-full rounded-xl border border-line bg-white px-3 text-base outline-none placeholder:text-muted/70";
+export const inputClass = "input";
 
 export function Banner({
   tone = "info",

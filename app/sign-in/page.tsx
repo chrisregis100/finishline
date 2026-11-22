@@ -16,7 +16,7 @@ export default async function SignInPage({
       ? "Password updated. Sign in with the new one."
       : undefined;
   return (
-    <AuthCard title="Welcome back" lede="Pick up the month where you left it.">
+    <AuthCard title="Welcome back." lede="Day 12 is waiting — or wherever you left the month.">
       <SignInForm next={safeNext(params.next)} google={googleEnabled()} notice={notice} />
       <p className="mt-4 text-sm text-muted">
         <a className="font-semibold text-violet-ink" href="/forgot-password">Forgot password</a>

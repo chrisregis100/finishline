@@ -29,7 +29,7 @@ export default async function PlanPreviewPage() {
           </li>
         ))}
       </ol>
-      <a href="/onboarding/checkout" className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-[14px] bg-violet-deep font-semibold text-white">
+      <a href="/onboarding/checkout" className="btn btn-primary btn-lg" style={{ marginTop: 20, width: "100%" }}>
         Continue to payment
       </a>
     </Wizard>
