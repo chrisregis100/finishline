@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, sans-serif;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --color-bg: #f7f7fb;
+  --color-ink: #17171f;
+  --color-muted: #5c5c6d;
+  --color-line: #e6e6ef;
+  --color-card: #ffffff;
+  --color-violet: #6d4aff;
+  --color-violet-deep: #5b3df5;
+  --color-violet-ink: #4a2fd6;
+  --color-gold: #ffc53d;
+  --color-gold-ink: #8a5600;
+  --color-danger: #9d2c2c;
+  --color-ok: #0f6e45;
+}
+
+html {
+  color-scheme: light;
+  background: #f7f7fb;
+}
+
+body {
+  background: #f7f7fb;
+  color: #17171f;
+  font-family: var(--font-inter), "Inter", ui-sans-serif, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 3px solid #6d4aff;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #e4dcff;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.chip {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #e6e6ef;
+  background: #fff;
+  padding: 0 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:has(input:checked) {
+  border-color: #5b3df5;
+  background: #f4f0ff;
+  color: #4a2fd6;
+}
+
+.choice {
+  display: flex;
+  min-height: 92px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 18px;
+  border: 1px solid #e6e6ef;
+  background: #fff;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.choice:has(input:checked) {
+  border-color: #5b3df5;
+  box-shadow: inset 0 0 0 1px #5b3df5;
+  background: #f7f4ff;
+}
+
+.paper {
+  background: #fffdf8;
+  border: 1px solid #efe6d4;
+  box-shadow: 0 10px 24px rgba(80, 60, 20, 0.08);
+}
+
+.safe-bottom {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .safe-bottom {
+    padding-bottom: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
