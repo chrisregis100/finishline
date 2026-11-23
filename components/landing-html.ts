@@ -32,8 +32,8 @@ export const landingHtml = `
 <a href="#pricing">Pricing</a>
 <a href="#faq">FAQ</a>
 </div>
-      <div style="display:flex;gap:18px;align-items:center">
-<a href="/sign-in" class="muted" style="font-size:15px;font-weight:500">Log in</a>
+      <div class="nav-actions">
+<a href="/sign-in" class="muted" style="font-size:0.9375rem;font-weight:500">Log in</a>
 <a class="btn btn-primary nav-cta" href="/sign-up">Start for $79</a>
 </div>
     </nav>
@@ -151,7 +151,7 @@ export const landingHtml = `
 <section id="problem" class="problem">
   <div class="wrap">
     <div class="center">
-      <h2 class="display h2" style="font-size:46px">Bought it. Started it. <span class="muted">Stalled.</span>
+      <h2 class="display h2" style="font-size:2.875rem">Bought it. Started it. <span class="muted">Stalled.</span>
 </h2>
       <p class="lead">Sound familiar? It's not motivation you're missing. It's a plan and someone checking in.</p>
     </div>
@@ -163,12 +163,12 @@ export const landingHtml = `
 <path d="M10 8.5v5l4-2.5z"/>
 </svg>
 </div>
-<div style="font-weight:600;font-size:15px">Spanish for Travel</div>
+<div style="font-weight:600;font-size:0.9375rem">Spanish for Travel</div>
 <div class="bar">
 <i style="width:31%">
 </i>
 </div>
-<div class="mono" style="font-size:11px;color:var(--dim);margin-top:8px">31% · last opened 4 mo ago</div>
+<div class="mono" style="font-size:0.6875rem;color:var(--dim);margin-top:8px">31% · last opened 4 mo ago</div>
 </div>
       <div class="course">
 <div class="thumb" style="background:linear-gradient(135deg,#FBF3DC,#F3E7C4)">
@@ -177,12 +177,12 @@ export const landingHtml = `
 <path d="M4 19V5"/>
 </svg>
 </div>
-<div style="font-weight:600;font-size:15px">That leadership book</div>
+<div style="font-weight:600;font-size:0.9375rem">That leadership book</div>
 <div class="bar">
 <i style="width:12%">
 </i>
 </div>
-<div class="mono" style="font-size:11px;color:var(--dim);margin-top:8px">Chapter 3 of 14</div>
+<div class="mono" style="font-size:0.6875rem;color:var(--dim);margin-top:8px">Chapter 3 of 14</div>
 </div>
       <div class="course">
 <div class="thumb" style="background:linear-gradient(135deg,#E6EEF7,#D8E3EF)">
@@ -190,12 +190,12 @@ export const landingHtml = `
 <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>
 </svg>
 </div>
-<div style="font-weight:600;font-size:15px">Python Bootcamp</div>
+<div style="font-weight:600;font-size:0.9375rem">Python Bootcamp</div>
 <div class="bar">
 <i style="width:44%">
 </i>
 </div>
-<div class="mono" style="font-size:11px;color:var(--dim);margin-top:8px">44% · last opened 7 mo ago</div>
+<div class="mono" style="font-size:0.6875rem;color:var(--dim);margin-top:8px">44% · last opened 7 mo ago</div>
 </div>
       <div class="course">
 <div class="thumb" style="background:linear-gradient(135deg,#F6E8EF,#EDD9E3)">
@@ -203,23 +203,23 @@ export const landingHtml = `
 <path d="M4 19h16M7 16V10M12 16V6M17 16v-4"/>
 </svg>
 </div>
-<div style="font-weight:600;font-size:15px">Financial Modeling</div>
+<div style="font-weight:600;font-size:0.9375rem">Financial Modeling</div>
 <div class="bar">
 <i style="width:8%">
 </i>
 </div>
-<div class="mono" style="font-size:11px;color:var(--dim);margin-top:8px">8% · last opened 1 yr ago</div>
+<div class="mono" style="font-size:0.6875rem;color:var(--dim);margin-top:8px">8% · last opened 1 yr ago</div>
 </div>
       <div class="course" style="border-color:rgba(109,74,255,.45);background:linear-gradient(180deg,rgba(124,92,255,.08),var(--s1))">
 <div class="thumb" style="background:var(--ink);border:1px dashed rgba(124,92,255,.5);display:grid;place-items:center">
-<span class="display" style="font-size:30px;font-weight:700;color:var(--iris2)">+</span>
+<span class="display" style="font-size:1.875rem;font-weight:700;color:var(--iris2)">+</span>
 </div>
-<div style="font-weight:600;font-size:15px">Yours, finished</div>
+<div style="font-weight:600;font-size:0.9375rem">Yours, finished</div>
 <div class="bar">
 <i style="width:100%;background:linear-gradient(90deg,#6D4AFF,#FFC53D)">
 </i>
 </div>
-<div class="mono" style="font-size:11px;color:var(--gold);margin-top:8px">100% · in 30 days</div>
+<div class="mono" style="font-size:0.6875rem;color:var(--gold);margin-top:8px">100% · in 30 days</div>
 </div>
     </div>
   </div>
@@ -250,11 +250,11 @@ export const landingHtml = `
 <h3>Name it</h3>
 <p>Tell us the course or book you already own.</p>
         <div class="viz">
-<div class="mono" style="font-size:10px;color:var(--dim)">I WANT TO FINISH</div>
-<div style="margin-top:8px;padding:10px 12px;border-radius:9px;border:1.5px solid var(--iris);font-size:14px;font-weight:500;background:var(--s1);white-space:nowrap">Intro to UX Design<span style="display:inline-block;width:1.5px;height:15px;background:var(--iris2);vertical-align:-2px;margin-left:2px">
+<div class="mono" style="font-size:0.625rem;color:var(--dim)">I WANT TO FINISH</div>
+<div style="margin-top:8px;padding:10px 12px;border-radius:9px;border:1.5px solid var(--iris);font-size:0.875rem;font-weight:500;background:var(--s1);white-space:nowrap">Intro to UX Design<span style="display:inline-block;width:1.5px;height:15px;background:var(--iris2);vertical-align:-2px;margin-left:2px">
 </span>
 </div>
-<div style="font-size:11px;color:var(--dim);margin-top:8px">48 lessons · ~16 h</div>
+<div style="font-size:0.6875rem;color:var(--dim);margin-top:8px">48 lessons · ~16 h</div>
 </div>
 </div>
       <div class="step">
@@ -324,7 +324,7 @@ export const landingHtml = `
 <div class="d end" style="height:14px;border-radius:4px">
 </div>
 </div>
-<div class="mono" style="font-size:10px;color:var(--dim);margin-top:10px;display:flex;justify-content:space-between">
+<div class="mono" style="font-size:0.625rem;color:var(--dim);margin-top:10px;display:flex;justify-content:space-between">
 <span>30 DAYS</span>
 <span>~25 MIN/DAY</span>
 </div>
@@ -335,8 +335,8 @@ export const landingHtml = `
 <h3>Check in daily</h3>
 <p>2–3 minutes with your AI coach. That's it.</p>
         <div class="viz" style="display:flex;flex-direction:column;gap:7px;justify-content:center">
-<div class="bubble" style="font-size:12px;padding:7px 10px;width:max-content">Done with today's lesson?</div>
-<div class="bubble me" style="font-size:12px;padding:7px 10px;width:max-content;margin-left:auto">Done ✓</div>
+<div class="bubble" style="font-size:0.75rem;padding:7px 10px;width:max-content">Done with today's lesson?</div>
+<div class="bubble me" style="font-size:0.75rem;padding:7px 10px;width:max-content;margin-left:auto">Done ✓</div>
 </div>
 </div>
       <div class="step">
@@ -352,7 +352,7 @@ export const landingHtml = `
 </b>
 <b style="flex:1;height:86%;border-radius:5px;background:#9A82FF">
 </b>
-<span class="mono" style="position:absolute;top:12px;left:14px;font-size:10px;color:var(--dim)">WEEKS 1–4</span>
+<span class="mono" style="position:absolute;top:12px;left:14px;font-size:0.625rem;color:var(--dim)">WEEKS 1–4</span>
 </div>
 </div>
       <div class="step" style="border-color:rgba(232,169,28,.55)">
@@ -364,7 +364,7 @@ export const landingHtml = `
 <circle cx="27" cy="27" r="22" fill="none" stroke="#D99A12" stroke-width="6"/>
 <path d="M18 27.5l6 6 12-13" fill="none" stroke="#B7791F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
-<div class="display gold" style="font-size:30px;font-weight:800">+$40</div>
+<div class="display gold" style="font-size:1.875rem;font-weight:800">+$40</div>
 </div>
 </div>
     </div>
@@ -381,10 +381,10 @@ export const landingHtml = `
 </div>
     <div class="show">
       <div class="card panel">
-        <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="panel-head">
 <div>
-<div class="display" style="font-size:26px;font-weight:700">Daily check-in</div>
-<div class="muted" style="font-size:15px;margin-top:4px">Short, specific, every day.</div>
+<div class="display panel-title">Daily check-in</div>
+<div class="muted">Short, specific, every day.</div>
 </div>
 <span class="pill mono">⏱ 2:14</span>
 </div>
@@ -392,17 +392,17 @@ export const landingHtml = `
           <div class="bubble">Morning! Today: Module 4, lessons 20–21. About 25 minutes. Still a go?</div>
           <div class="bubble me">Yes, after lunch.</div>
           <div class="bubble">Great. I'll check back at 6 pm.</div>
-          <div style="text-align:center;font-size:11px;color:var(--dim);margin:6px 0" class="mono">— 6:02 PM —</div>
+          <div style="text-align:center;font-size:0.6875rem;color:var(--dim);margin:6px 0" class="mono">— 6:02 PM —</div>
           <div class="bubble me">Done ✓ Both lessons.</div>
           <div class="bubble" style="border-color:rgba(124,92,255,.5)">
 <b class="iris">Day 12 complete.</b> 21 of 48 lessons — on pace for Dec 22.</div>
         </div>
       </div>
       <div class="card panel">
-        <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="panel-head">
 <div>
-<div class="display" style="font-size:26px;font-weight:700">Weekly review</div>
-<div class="muted" style="font-size:15px;margin-top:4px">Where you are. What changes.</div>
+<div class="display panel-title">Weekly review</div>
+<div class="muted">Where you are. What changes.</div>
 </div>
 <span class="pill">Week 2 · Days 8–14</span>
 </div>
@@ -443,21 +443,21 @@ export const landingHtml = `
 <span>S</span>
 </div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:44px">
+        <div class="stats">
           <div class="stat">
-<div class="mono" style="font-size:11px;color:var(--dim)">CHECK-INS</div>
-<div class="display" style="font-size:28px;font-weight:700;margin-top:4px">6/7</div>
+<div class="mono dim">Check-ins</div>
+<div class="display">6/7</div>
 </div>
           <div class="stat">
-<div class="mono" style="font-size:11px;color:var(--dim)">LESSONS</div>
-<div class="display" style="font-size:28px;font-weight:700;margin-top:4px">24/48</div>
+<div class="mono dim">Lessons</div>
+<div class="display">24/48</div>
 </div>
-          <div class="stat">
-<div class="mono" style="font-size:11px;color:var(--dim)">STATUS</div>
-<div class="display gold" style="font-size:28px;font-weight:700;margin-top:4px">On pace</div>
+          <div class="stat status">
+<div class="mono dim">Status</div>
+<div class="display gold">On pace</div>
 </div>
         </div>
-        <div style="margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.3);font-size:14.5px">
+        <div style="margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.3);font-size:0.9063rem">
 <b class="iris">Plan update:</b> Wednesday moved to Saturday. Still finishing Dec 22.</div>
       </div>
     </div>
@@ -476,33 +476,33 @@ export const landingHtml = `
     <div class="deal-box">
       <div class="paths">
         <div class="node">
-          <div class="mono" style="font-size:12px;color:var(--dim)">DAY 1</div>
-          <div class="big" style="font-size:64px;margin-top:6px">$79</div>
-          <div class="muted" style="font-size:15px">You commit to finishing<br>what you set.</div>
+          <div class="mono dim">Day 1</div>
+          <div class="big amt">$79</div>
+          <div class="muted">You commit to finishing<br>what you set.</div>
         </div>
-        <div style="position:relative;padding-left:120px">
-          <svg style="position:absolute;left:0;top:0" width="120" height="100%" viewBox="0 0 120 300" preserveAspectRatio="none">
+        <div class="fork">
+          <svg class="fork-art" viewBox="0 0 120 300" preserveAspectRatio="none" aria-hidden="true">
 <path d="M0 150 C 60 150, 60 70, 120 70" fill="none" stroke="#E8A91C" stroke-width="2.5"/>
 <path d="M0 150 C 60 150, 60 230, 120 230" fill="none" stroke="#C6C5D3" stroke-width="2.5" stroke-dasharray="6 6"/>
 </svg>
-          <div style="display:grid;gap:20px;height:300px;grid-template-rows:1fr 1fr">
-            <div class="outcome" style="background:linear-gradient(90deg,rgba(255,197,61,.24),rgba(255,197,61,.08));border:1px solid rgba(232,169,28,.55)">
-              <div>
-<div class="mono" style="font-size:12px;color:var(--gold)">DAY 30 · YOU FINISH</div>
-<div style="font-size:21px;font-weight:600;margin-top:6px">Request your refund. Get $40 back.</div>
-<div class="muted" style="font-size:15px;margin-top:2px">Your real cost: $39 — and a finished course.</div>
+          <div class="endings">
+            <div class="outcome finish">
+              <div class="outcome-copy">
+<div class="mono gold">Day 30 · You finish</div>
+<div class="outcome-title">Request your refund. Get $40 back.</div>
+<div class="muted">Your real cost: $39 — and a finished course.</div>
 </div>
-              <div class="big gold" style="font-size:64px">+$40</div>
+              <div class="big gold amt">+$40</div>
             </div>
-            <div class="outcome" style="background:var(--s2);border:1px solid var(--line)">
-              <div>
-<div class="mono" style="font-size:12px;color:var(--dim)">DAY 30 · YOU DON'T</div>
-<div style="font-size:21px;font-weight:600;margin-top:6px;color:#3A3B48">We keep the $79.</div>
-<div class="muted" style="font-size:15px;margin-top:2px">Clear rules. No surprises.</div>
+            <div class="outcome miss">
+              <div class="outcome-copy">
+<div class="mono dim">Day 30 · You don't</div>
+<div class="outcome-title">We keep the $79.</div>
+<div class="muted">Clear rules. No surprises.</div>
 </div>
-              <div style="text-align:right">
-<div class="big" style="font-size:64px;color:#C9CAD6;line-height:1">$0</div>
-<div class="mono" style="font-size:12px;color:var(--dim);margin-top:4px">BACK</div>
+              <div class="outcome-zero">
+<div class="big zero">$0</div>
+<div class="mono dim">Back</div>
 </div>
             </div>
           </div>
@@ -521,15 +521,15 @@ export const landingHtml = `
 </div>
     <div class="price-grid">
       <div class="plan-card">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-<div class="display" style="font-size:24px;font-weight:700">FinishLine 30</div>
+        <div class="plan-head">
+<div class="display plan-name">FinishLine 30</div>
 <span class="pill" style="color:#5C3F00;border-color:transparent;background:#FFC53D">$40 back when you finish</span>
 </div>
-        <div style="display:flex;align-items:baseline;gap:10px;margin-top:22px">
-<span class="big" style="font-size:96px;line-height:1">$79</span>
-<span class="muted" style="font-size:18px">/ 30 days</span>
+        <div class="price-row">
+<span class="big price-figure">$79</span>
+<span class="muted" style="font-size:1.125rem">/ 30 days</span>
 </div>
-        <div style="font-size:17px;margin-top:8px">Effectively <b class="gold">$39</b> when you finish.</div>
+        <div style="font-size:1.0625rem;margin-top:8px">Effectively <b class="gold">$39</b> when you finish.</div>
         <ul class="inc">
           <li>
 <span class="tick">
@@ -565,27 +565,27 @@ export const landingHtml = `
 <b class="gold">$40 back</b> — finish, then request your refund</span>
 </li>
         </ul>
-        <a class="btn btn-primary" href="/sign-up" style="margin-top:36px;width:100%;justify-content:center;padding:19px;font-size:17px">Start my 30 days <span class="tag">$79</span>
+        <a class="btn btn-primary" href="/sign-up" style="margin-top:36px;width:100%;justify-content:center;padding:19px;font-size:1.0625rem">Start my 30 days <span class="tag">$79</span>
 </a>
       </div>
       <div class="receipt">
-        <div class="mono" style="font-size:12px;color:var(--dim);letter-spacing:.06em">THE MATH, IF YOU FINISH</div>
+        <div class="mono" style="font-size:0.75rem;color:var(--dim);letter-spacing:.06em">THE MATH, IF YOU FINISH</div>
         <div style="margin-top:14px">
           <div class="rrow">
 <span class="muted">Pay on Day 1</span>
-<span class="mono" style="font-size:20px">$79</span>
+<span class="mono" style="font-size:1.25rem">$79</span>
 </div>
           <div class="rrow">
 <span class="muted">Refund when you finish</span>
-<span class="mono gold" style="font-size:20px">−$40</span>
+<span class="mono gold" style="font-size:1.25rem">−$40</span>
 </div>
           <div class="rrow" style="border-bottom:none;padding-top:24px">
-<span style="font-weight:600;font-size:19px">Your real cost</span>
-<span class="big" style="font-size:54px">$39</span>
+<span style="font-weight:600;font-size:1.1875rem">Your real cost</span>
+<span class="big" style="font-size:3.375rem">$39</span>
 </div>
         </div>
         <div style="margin-top:22px">
-          <div class="mono" style="font-size:11px;color:var(--dim);letter-spacing:.06em">YOUR 30 DAYS</div>
+          <div class="mono" style="font-size:0.6875rem;color:var(--dim);letter-spacing:.06em">YOUR 30 DAYS</div>
           <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:10px">
 <div class="d done" style="height:14px;border-radius:4px">
 </div>
@@ -648,17 +648,17 @@ export const landingHtml = `
 <div class="d end" style="height:14px;border-radius:4px">
 </div>
 </div>
-          <div class="mono" style="font-size:10px;color:var(--dim);margin-top:8px;display:flex;justify-content:space-between">
+          <div class="mono" style="font-size:0.625rem;color:var(--dim);margin-top:8px;display:flex;justify-content:space-between">
 <span>DAY 1 · NOV 23</span>
 <span style="color:var(--gold)">DAY 30 · DEC 22</span>
 </div>
         </div>
-        <div style="margin-top:18px;padding:16px 18px;border-radius:14px;background:#FFF8E6;border:1px solid rgba(232,169,28,.45);display:flex;justify-content:space-between;align-items:center">
+        <div class="refund-strip">
           <div>
-<div class="mono" style="font-size:10.5px;color:var(--gold);letter-spacing:.06em">DAY 30 · STATUS</div>
+<div class="mono" style="font-size:0.6563rem;color:var(--gold);letter-spacing:.06em">DAY 30 · STATUS</div>
 <div style="font-weight:600;margin-top:4px">Finished — request your refund</div>
 </div>
-          <div class="big" style="font-size:34px;color:var(--gold)">+$40</div>
+          <div class="big" style="font-size:2.125rem;color:var(--gold)">+$40</div>
         </div>
 </div>
       </div>
@@ -718,17 +718,17 @@ export const landingHtml = `
 </div>
         <div style="height:22px;border-radius:11px;background:rgba(255,255,255,.3);width:34%">
 </div>
-        <div class="mono" style="font-size:12px;color:rgba(255,255,255,.75);text-align:right;margin-top:6px;padding-right:22px;letter-spacing:.08em">DAY 30 →</div>
+        <div class="mono" style="font-size:0.75rem;color:rgba(255,255,255,.75);text-align:right;margin-top:6px;padding-right:22px;letter-spacing:.08em">DAY 30 →</div>
       </div>
       <div style="position:relative;max-width:720px">
-        <h2 class="display" style="font-size:60px;line-height:1;font-weight:800">Your course is waiting.<br>Day 1 starts today.</h2>
-        <p style="font-size:19px;margin-top:18px;color:rgba(255,255,255,.8)">$79 for 30 days. $40 back when you finish.</p>
-        <a class="btn btn-primary" href="/sign-up" style="margin-top:32px;padding:18px 26px;font-size:17px">Start my 30 days <span class="tag">$79</span>
+        <h2 class="display final-title">Your course is waiting.<br>Day 1 starts today.</h2>
+        <p style="font-size:1.1875rem;margin-top:18px;color:rgba(255,255,255,.8)">$79 for 30 days. $40 back when you finish.</p>
+        <a class="btn btn-primary" href="/sign-up" style="margin-top:32px;padding:18px 26px;font-size:1.0625rem">Start my 30 days <span class="tag">$79</span>
 </a>
       </div>
     </div>
     <footer>
-      <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="foot">
         <a class="brand" href="/">
 <svg width="30" height="30" viewBox="0 0 48 48">
 <rect width="48" height="48" rx="13" fill="url(#lg)"/>
@@ -745,7 +745,7 @@ export const landingHtml = `
 <a href="/privacy">Privacy</a>
 </div>
       </div>
-      <div style="display:flex;justify-content:space-between;margin-top:36px;font-size:14px;color:var(--dim)">
+      <div class="fine">
 <span>© 2026 FinishLine. Finish what you already started.</span>
 <span>30 days. Real accountability.</span>
 </div>
